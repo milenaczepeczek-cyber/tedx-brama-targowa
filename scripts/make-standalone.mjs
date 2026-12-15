@@ -9,11 +9,19 @@ const distHtmlPath = path.join(distDir, 'index.html')
 
 let html = fs.readFileSync(distHtmlPath, 'utf8')
 
-// 1. Make dist/index.html work directly over file:/// (no type="module" or crossorigin CORS block)
-const fileFriendlyHtml = html
+// 1. Make dist/index.html work directly over file:/// AND ensure stylesheet loads before script on GitHub Pages
+let fileFriendlyHtml = html
   .replace(/<script\s+type="module"\s+crossorigin\s+src="([^"]+)"><\/script>/g, '<script defer src="$1"></script>')
   .replace(/<script\s+type="module"\s+src="([^"]+)"><\/script>/g, '<script defer src="$1"></script>')
   .replace(/<link\s+rel="stylesheet"\s+crossorigin\s+href="([^"]+)">/g, '<link rel="stylesheet" href="$1">')
+
+const scriptMatch = fileFriendlyHtml.match(/<script\s+defer\s+src="[^"]+"><\/script>/)
+const linkMatch = fileFriendlyHtml.match(/<link\s+rel="stylesheet"\s+href="[^"]+">/)
+if (scriptMatch && linkMatch && fileFriendlyHtml.indexOf(scriptMatch[0]) < fileFriendlyHtml.indexOf(linkMatch[0])) {
+  fileFriendlyHtml = fileFriendlyHtml
+    .replace(scriptMatch[0], '')
+    .replace(linkMatch[0], `${linkMatch[0]}\n    ${scriptMatch[0]}`)
+}
 
 fs.writeFileSync(distHtmlPath, fileFriendlyHtml, 'utf8')
 

@@ -263,23 +263,19 @@ function uploadSignTexture(gl: WebGL2RenderingContext, tex: WebGLTexture) {
 
   const fontStack = '"Inter Variable", Inter, "Arial Black", Arial, sans-serif'
 
-  // Measure & draw official two-line lockup centred cleanly in the 1024x512 slab:
-  // Top row: bold "TED" + superscript "x"
+  // Draw official two-line TEDx lockup centred cleanly in the 1024x512 slab.
+  // Top row uses exact vector paths for T, E, D, and x so it never depends on
+  // network font timing on GitHub Pages.
   rSharp.fillStyle = '#fff'
-  rSharp.textBaseline = 'alphabetic'
-  rSharp.font = `900 172px ${fontStack}`
-  const tedW = rSharp.measureText('TED').width
-  rSharp.font = `900 108px ${fontStack}`
-  const xW = rSharp.measureText('x').width
-  const gapX = 4
-  const totalTopW = tedW + gapX + xW
-  const topX0 = (W - totalTopW) * 0.5
-  const topY = 238
-
-  rSharp.font = `900 172px ${fontStack}`
-  rSharp.fillText('TED', topX0, topY)
-  rSharp.font = `900 108px ${fontStack}`
-  rSharp.fillText('x', topX0 + tedW + gapX, topY - 56)
+  rSharp.save()
+  const sc = 1.24
+  rSharp.translate((W - 361 * sc) * 0.5, 110)
+  rSharp.scale(sc, sc)
+  rSharp.fill(new Path2D('M0 0H91V24H62V104H30V24H0V0Z'))
+  rSharp.fill(new Path2D('M97 0H185V23H129V40H180V62H129V81H186V104H97V0Z'))
+  rSharp.fill(new Path2D('M191 0H239C274 0 292 20 292 52C292 84 274 104 239 104H191V0ZM223 23V81H236C253 81 260 70 260 52C260 34 253 23 236 23H223Z'), 'evenodd')
+  rSharp.fill(new Path2D('M299 0H321L329 15.5L337 0H359L340 31L361 63H339L329 46L319 63H297L318 31L299 0Z'))
+  rSharp.restore()
 
   // Bottom row: "Brama Targowa"
   wSharp.fillStyle = '#fff'
