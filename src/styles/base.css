@@ -1,17 +1,17 @@
 :root {
-  /* black + one red. Light text on dark is warm white, never dim red. */
-  --ink: #070404;
-  --deep: #0f0807;
-  --red: #e3432f;
-  --red-hi: #ff6a52;
-  --paper: #f6ddd6;
-  --paper-2: #d23a27;
-  --ember: #b8200f;
-  --mute-d: #c9a7a0;
-  --mute-p: #2a0806;
-  --ghost-p: #a8301f;
-  --line-d: rgba(246, 221, 214, 0.14);
-  --line-p: rgba(10, 4, 4, 0.2);
+  /* Diluted crimson / wine-rose palette inspired by TEDx "Przekraczając próg" poster */
+  --ink: #18060a;
+  --deep: #230910;
+  --red: #e62b1e;
+  --red-hi: #ff5c6a;
+  --paper: #fcf1ef;
+  --paper-2: #e3434f;
+  --ember: #b8202c;
+  --mute-d: #e0bfc2;
+  --mute-p: #2a080c;
+  --ghost-p: #a8303b;
+  --line-d: rgba(255, 168, 178, 0.2);
+  --line-p: rgba(20, 4, 8, 0.2);
   --display: 'Archivo Variable', 'Arial Narrow', sans-serif;
   --serif: var(--display);
   --sans: 'Inter Variable', system-ui, sans-serif;
@@ -177,8 +177,9 @@ ul, ol { list-style: none; }
 .nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 60; width: min(900px, calc(100% - 24px)); }
 .nav__bar {
   display: flex; align-items: center; gap: 20px; height: 56px; padding: 0 7px 0 22px;
-  background: rgba(10, 6, 6, 0.76); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  border: 1px solid var(--line-d); border-radius: 999px;
+  background: rgba(30, 8, 14, 0.72); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255, 160, 170, 0.22); border-radius: 999px;
+  box-shadow: 0 12px 36px rgba(10, 2, 4, 0.45);
 }
 .nav__logo { display: inline-flex; align-items: center; flex-shrink: 0; }
 .nav__links { display: flex; gap: 18px; margin-left: auto; font-size: 13px; color: var(--mute-d); white-space: nowrap; }
@@ -211,10 +212,6 @@ ul, ol { list-style: none; }
 .loader__bar { position: relative; width: 100%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
 .loader__bar i { position: absolute; inset: 0; background: var(--red-hi); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* hide the chrome until the LED X has grown into the hero */
+/* Keep smooth motion active even when OS reduced-motion toggle is set */
 .nav { transition: opacity 0.8s var(--out) 0.5s, transform 0.9s var(--out) 0.5s; }
 .is-loading .nav { opacity: 0; transform: translate(-50%, -16px); pointer-events: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-}

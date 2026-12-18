@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { onFrame } from '../lib/ticker'
-import { reducedMotion } from '../lib/hooks'
 
 // Interactive 3D orbital TEDx globe + sculptural 3D "X" rendered on HTML5 Canvas.
 // Drag or hover to spin in 3D; highlights Elbląg (54.15°N, 19.40°E) joining the global TEDx network.
@@ -12,7 +11,6 @@ export default function Sculpture3DX() {
     const canvas = cvRef.current!
     const wrap = wrapRef.current!
     const ctx = canvas.getContext('2d')!
-    const still = reducedMotion()
 
     // Generate Fibonacci sphere points + 3D extruded X vertices
     const N = 190
@@ -119,10 +117,10 @@ export default function Sculpture3DX() {
       const rect = wrap.getBoundingClientRect()
       if (rect.bottom < -50 || rect.top > window.innerHeight + 50) return
 
-      if (!dragging && !still) {
+      if (!dragging) {
         rotY += velY
         rotX += velX
-        velY += (0.0042 - velY) * 0.04
+        velY += (0.0048 - velY) * 0.04
         velX *= 0.92
         rotX += (0.24 - rotX) * 0.015
       }
