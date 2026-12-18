@@ -52,23 +52,21 @@ vec3 hot(float x) {
 vec4 sampleSign(vec2 pxy) {
   vec2 tuv = pxy / SIGN_SIZE + 0.5;
   vec2 edge = smoothstep(0.0, 0.04, tuv) * smoothstep(0.0, 0.04, 1.0 - tuv);
-  float m = edge.x * edge.y;
-  if (m <= 0.0001) return vec4(0.0);
-  return texture(uTex, clamp(tuv, 0.001, 0.999)) * m;
+  return textureLod(uTex, clamp(tuv, 0.001, 0.999), 0.0) * (edge.x * edge.y);
 }
 
 vec3 stars(vec3 d) {
   vec2 sp = vec2(atan(d.z, d.x), asin(clamp(d.y, -1.0, 1.0)));
   vec3 c = vec3(0.0);
   for (int i = 0; i < 2; i++) {
-    float sc = i == 0 ? 170.0 : 430.0;
+    float sc = i == 0 ? 160.0 : 410.0;
     vec2 g = sp * sc, id = floor(g), f = fract(g) - 0.5;
     float r = h21(id + float(i) * 31.7);
-    if (r > 0.94) {
+    if (r > 0.915) {
       vec2 off = (vec2(h21(id + 4.1), h21(id + 9.3)) - 0.5) * 0.5;
-      float k = exp(-dot(f - off, f - off) * 90.0) * (r - 0.94) * 16.0;
+      float k = exp(-dot(f - off, f - off) * 82.0) * (r - 0.915) * 15.0;
       float tw = 0.65 + 0.35 * sin(uTime * (1.0 + r * 3.0) + r * 40.0);
-      c += mix(vec3(1.0, 0.6, 0.52), vec3(1.0, 0.95, 0.93), h21(id + 2.2)) * k * tw;
+      c += mix(vec3(1.0, 0.58, 0.48), vec3(1.0, 0.96, 0.94), h21(id + 2.2)) * k * tw;
     }
   }
   return c;
@@ -175,41 +173,40 @@ void main() {
       float fi = float(i) / float(SLICES - 1); // 0 = front face, 1 = back face
       float zSlice = mix(-0.15, 0.17, fi);
       float ts = (zSlice - ro.z) / rd.z;
-      if (ts <= 0.04) continue;
+      if (ts > 0.04 && T >= 0.02) {
+        vec3 p = ro + rd * ts;
+        vec4 s = sampleSign(p.xy);
+        if (s.b + s.a > 0.002) {
+          // Subtle LED diode micro-matrix visible on the front face
+          float matrix = 0.90 + 0.10 * sin(p.x * 115.0) * sin(p.y * 115.0);
+          float gas = 0.65 + 0.35 * fbm(vec3(p.xy * 1.8, uPhase * 0.35 + fi * 1.4));
+          float frontWeight = exp(-fi * 3.4);
+          float sideBevel = smoothstep(0.0, 0.25, fi) * (1.0 - fi * 0.65);
 
-      vec3 p = ro + rd * ts;
-      vec4 s = sampleSign(p.xy);
-      if (s.b + s.a < 0.002) continue;
+          // TEDx row (s.r): vivid TEDx Red LED + subtle hot inner filament
+          float redSharp = s.a * smoothstep(0.16, 0.62, s.r);
+          float redCore = smoothstep(0.66, 0.98, s.r) * s.a;
+          vec3 redLed = (ACCENT * (1.05 + 0.35 * gas) * redSharp
+                       + hot(0.84 + heat * 0.3) * redCore * 0.62) * frontWeight * matrix;
+          vec3 redSide = hot(0.30 + heat * 0.2) * s.r * sideBevel * 0.22;
 
-      // Subtle LED diode micro-matrix visible on the front face
-      float matrix = 0.90 + 0.10 * sin(p.x * 115.0) * sin(p.y * 115.0);
-      float gas = 0.65 + 0.35 * fbm(vec3(p.xy * 1.8, uPhase * 0.35 + fi * 1.4));
-      float frontWeight = exp(-fi * 3.4);
-      float sideBevel = smoothstep(0.0, 0.25, fi) * (1.0 - fi * 0.65);
+          // Brama Targowa row (s.g): crisp warm-white LED
+          float whiteSharp = s.a * smoothstep(0.16, 0.62, s.g);
+          vec3 whiteColor = vec3(0.99, 0.92, 0.89);
+          vec3 whiteLed = whiteColor * whiteSharp * frontWeight * matrix * (0.96 + heat * 0.25);
+          vec3 whiteSide = mix(ACCENT, whiteColor, 0.55) * s.g * sideBevel * 0.14;
 
-      // TEDx row (s.r): vivid TEDx Red LED + subtle hot inner filament
-      float redSharp = s.a * smoothstep(0.18, 0.65, s.r);
-      float redCore = smoothstep(0.68, 0.98, s.r) * s.a;
-      vec3 redLed = (ACCENT * (0.95 + 0.35 * gas) * redSharp
-                   + hot(0.82 + heat * 0.3) * redCore * 0.58) * frontWeight * matrix;
-      vec3 redSide = hot(0.28 + heat * 0.2) * s.r * sideBevel * 0.20;
+          // Volumetric FBM aura clinging to the 3D letters
+          vec3 aura = ACCENT * s.b * gas * (0.055 + uEnergy * 0.04 + heat * 0.07 + e * 0.16);
 
-      // Brama Targowa row (s.g): crisp warm-white LED
-      float whiteSharp = s.a * smoothstep(0.18, 0.65, s.g);
-      vec3 whiteColor = vec3(0.98, 0.90, 0.87);
-      vec3 whiteLed = whiteColor * whiteSharp * frontWeight * matrix * (0.92 + heat * 0.25);
-      vec3 whiteSide = mix(ACCENT, whiteColor, 0.55) * s.g * sideBevel * 0.13;
+          float boost = 1.0 + uEnergy * 0.35 + heat * 0.65 + e * 1.3;
+          col += T * ((redLed + redSide + whiteLed + whiteSide) * boost + aura);
 
-      // Volumetric FBM aura clinging to the 3D letters
-      vec3 aura = ACCENT * s.b * gas * (0.048 + uEnergy * 0.04 + heat * 0.07 + e * 0.16);
-
-      float boost = 1.0 + uEnergy * 0.35 + heat * 0.65 + e * 1.3;
-      col += T * ((redLed + redSide + whiteLed + whiteSide) * boost + aura);
-
-      // Solid housing occlusion so front letters cleanly block stars & back bevel
-      float solid = s.a * (0.34 * frontWeight + 0.12);
-      T *= clamp(1.0 - solid, 0.0, 1.0);
-      if (T < 0.02) break;
+          // Solid housing occlusion so front letters cleanly block stars & back bevel
+          float solid = s.a * (0.34 * frontWeight + 0.12);
+          T *= clamp(1.0 - solid, 0.0, 1.0);
+        }
+      }
     }
   }
 
@@ -338,6 +335,8 @@ function uploadSignTexture(gl: WebGL2RenderingContext, tex: WebGLTexture) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  const uTexLoc = gl.getUniformLocation(gl.getParameter(gl.CURRENT_PROGRAM) as WebGLProgram, 'uTex')
+  if (uTexLoc !== null) gl.uniform1i(uTexLoc, 0)
 }
 
 export default function BlackHole({ diveRef }: { diveRef?: RefObject<number> }) {
@@ -420,5 +419,13 @@ export default function BlackHole({ diveRef }: { diveRef?: RefObject<number> }) 
     }
   }, [])
 
-  return <div className="bh" ref={host} aria-hidden><canvas ref={cv} /></div>
+  return (
+    <div className="bh" ref={host} aria-hidden>
+      <canvas ref={cv} />
+      <div className="bh__fallback">
+        <span className="bh__fb-ted">TED<sup>x</sup></span>
+        <span className="bh__fb-sub">Brama Targowa</span>
+      </div>
+    </div>
+  )
 }
