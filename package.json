@@ -4,10 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5631",
+    "server": "node server/index.mjs",
+    "start": "npm run build && node server/index.mjs",
     "build": "tsc --noEmit && vite build && node scripts/make-standalone.mjs",
-    "lint": "oxlint --ignore-pattern dist",
-    "preview": "vite preview"
+    "lint": "oxlint --ignore-pattern dist --ignore-pattern assets",
+    "preview": "node server/index.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "5.3.0",

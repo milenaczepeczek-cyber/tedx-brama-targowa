@@ -371,7 +371,7 @@ export default function BlackHole({ diveRef }: { diveRef?: RefObject<number> }) 
 
     const asp = () => (el.clientWidth || W) / Math.max(1, el.clientHeight || H)
     const zoom = () => Math.max(1, 1.05 / asp())
-    const lift = () => (asp() < 0.8 ? 0.19 : 0.13)
+    const lift = () => (asp() < 0.8 ? 0.23 : 0.17)
     const m = { x: 9, y: 9, tx: 9, ty: 9, px: 0, py: 0, inside: false }
     const move = (e: PointerEvent) => {
       const b = el.getBoundingClientRect()

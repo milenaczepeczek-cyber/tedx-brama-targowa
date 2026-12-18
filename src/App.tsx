@@ -3,14 +3,13 @@ import { startLenis, getLenis } from './lib/lenis'
 import Loader from './components/Loader'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import Why from './components/Why'
+import IdeaSection from './components/IdeaSection'
 import AboutTedx from './components/AboutTedx'
-import Skies from './components/Skies'
+import VenuesSection from './components/VenuesSection'
 import Speakers from './components/Speakers'
-import Week from './components/Week'
-import Notes from './components/Notes'
-import Departures from './components/Departures'
-import Closing, { Footer } from './components/Closing'
+import ProgramSection from './components/ProgramSection'
+import BackendForms from './components/BackendForms'
+import FooterSection from './components/FooterSection'
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -30,16 +29,14 @@ export default function App() {
       <Nav />
       <main>
         <Hero ready={ready} />
-        <Why />
+        <IdeaSection />
         <AboutTedx />
-        <Skies />
+        <VenuesSection />
         <Speakers />
-        <Week />
-        <Notes />
-        <Departures />
-        <Closing />
+        <ProgramSection />
+        <BackendForms />
       </main>
-      <Footer />
+      <FooterSection />
     </>
   )
 }
