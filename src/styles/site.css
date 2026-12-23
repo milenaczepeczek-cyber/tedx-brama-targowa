@@ -1245,16 +1245,244 @@
   .gallery-grid, .spk-grid { grid-template-columns: repeat(2, 1fr); }
   .led3d { top: 28%; }
 }
-@media (max-width: 740px) {
-  .tkt-tiers { grid-template-columns: 1fr; }
+@media (max-width: 760px) {
+  /* Prevent any grid child from expanding past 100vw and clipping right edge */
+  .hero__grid > *,
+  .idea-grid > *,
+  .venues-grid > *,
+  .forms-grid > *,
+  .cards-3 > *,
+  .metrics-grid > *,
+  .gallery-grid > *,
+  .spk-grid > *,
+  .foot__grid > *,
+  .contact-col {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Mobile navbar bar & drawer — no overflow or accidental clipping */
+  .nav {
+    top: 10px;
+    width: calc(100% - 18px);
+  }
+  .nav__bar {
+    height: 52px;
+    padding: 0 6px 0 16px;
+    gap: 8px;
+  }
+  .lang-switch__btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+  .nav__sheet {
+    pointer-events: none;
+    max-height: calc(100svh - 76px);
+    overflow-y: auto;
+  }
+  .nav.is-open .nav__sheet {
+    pointer-events: auto;
+  }
+
+  /* Hero section & 3D LED TEDx sign — cancel -18vh drift so it never clips under nav or over text */
+  .hero--normal {
+    min-height: 100svh;
+    height: auto;
+    align-items: flex-start;
+    padding: 222px 0 78px;
+  }
+  .led3d {
+    top: calc(138px + 18vh);
+    gap: 8px;
+  }
+  .led3d__ted-wrap {
+    width: clamp(142px, 42vw, 185px);
+  }
+  .led3d__sub {
+    font-size: clamp(18px, 5.2vw, 23px);
+  }
+
+  /* Hero typography, badges & CTAs — fit every letter on narrow phones */
+  .hero__badges {
+    gap: 8px 12px;
+    margin-bottom: 16px;
+  }
+  .hbadge {
+    font-size: 12.5px;
+  }
+  .hbadge--date {
+    padding: 4px 11px;
+    font-size: 12px;
+  }
+  .hero__title {
+    font-stretch: 100%;
+    font-size: clamp(24px, 7.1vw, 38px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    overflow-wrap: break-word;
+  }
+  .hero--normal .mask {
+    overflow-x: visible;
+    overflow-y: hidden;
+    padding-bottom: 0.18em;
+    padding-right: 0.08em;
+  }
+  .hero__body {
+    margin-top: 14px;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .hero__actions {
+    margin-top: 20px;
+    gap: 10px;
+  }
+  .hero__actions .btn {
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+  .hero--normal .hero__scroll {
+    left: var(--pad);
+    right: auto;
+    bottom: 20px;
+    font-size: 12.5px;
+  }
+
+  /* Live Countdown card on mobile */
+  .cdown {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 16px 14px 18px;
+    border-radius: 18px;
+  }
+  .cdown__head {
+    gap: 6px 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+  .cdown__eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+  }
+  .cdown__date {
+    font-size: 11.5px;
+  }
+  .cdown__grid {
+    gap: 8px;
+  }
+  .cdown__box {
+    padding: 10px 4px;
+    border-radius: 11px;
+  }
+  .cdown__num {
+    font-size: clamp(20px, 5.8vw, 27px);
+  }
+  .cdown__sep {
+    right: -6px;
+    font-size: 13px;
+  }
+  .cdown__lbl {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Sections, headings, 3D globe, venue badges, forms & modals */
+  .sec {
+    padding: 56px 0;
+  }
+  .sec-head {
+    margin-bottom: 32px;
+    gap: 14px;
+  }
+  .sec-title {
+    font-stretch: 100%;
+    font-size: clamp(23px, 6.5vw, 34px);
+    line-height: 1.06;
+    overflow-wrap: break-word;
+  }
+  .sec-lead {
+    font-size: 17px;
+  }
+  .sec-p, .sec-sub {
+    font-size: 15px;
+  }
+  .orb3d {
+    min-height: 270px;
+    touch-action: pan-y;
+  }
+  .orb3d__hint {
+    white-space: normal;
+    text-align: center;
+    width: calc(100% - 24px);
+    font-size: 11.5px;
+    bottom: 10px;
+  }
+  .venue-card__badge {
+    left: 12px;
+    top: 12px;
+    padding: 5px 10px;
+    font-size: 10.5px;
+    max-width: calc(100% - 24px);
+  }
+  .venue-card__status {
+    left: 12px;
+    right: auto;
+    top: auto;
+    bottom: 12px;
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+  .venue-card__body,
+  .info-card,
+  .metric-card {
+    padding: 22px 18px;
+  }
+  .api-pill {
+    border-radius: 14px;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.4;
+    font-size: 12px;
+  }
+  .fchip span {
+    white-space: normal;
+    line-height: 1.35;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .tkt-tiers {
+    grid-template-columns: 1fr;
+  }
+  .tkt-modal,
+  .adm-modal {
+    padding: 12px;
+  }
+  .tkt-modal__box,
+  .adm-modal__box {
+    max-height: calc(100svh - 24px);
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+  .tkt-modal__datebar {
+    border-radius: 14px;
+    white-space: normal;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .tkt-card {
+    padding: 18px 16px;
+  }
 }
 @media (max-width: 600px) {
   .gallery-grid, .spk-grid { grid-template-columns: 1fr; }
-  .timeline-item { grid-template-columns: 1fr; gap: 8px; padding: 20px; }
-  .form-card, .direct-box { padding: 22px 18px; }
-  .hero--normal { min-height: 820px; padding-top: 190px; padding-bottom: 68px; }
-  .led3d { top: 22%; }
-  .cdown { width: 100%; max-width: none; padding: 16px; }
-  .cdown__grid { gap: 8px; }
-  .cdown__box { padding: 10px 6px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 8px; padding: 18px; }
+  .form-card, .direct-box { padding: 20px 16px; }
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
