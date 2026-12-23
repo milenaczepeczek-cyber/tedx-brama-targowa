@@ -8,7 +8,7 @@ import Countdown from './Countdown'
 import { TicketIcon } from './TicketModal'
 
 // Cosmic opening Hero: keeps the 3D LED "TEDx / Brama Targowa" in space,
-// paired with live countdown to June 12, 2026, "Buy Ticket" CTA, and bilingual content.
+// paired with live countdown to June 12, 2027, "Buy Ticket" CTA, and bilingual content.
 export default function Hero({ ready, onBuyTicket }: { ready: boolean; onBuyTicket: () => void }) {
   const wrap = useRef<HTMLElement>(null)
   const dive = useRef(0)

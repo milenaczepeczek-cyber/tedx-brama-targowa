@@ -47,8 +47,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang
     document.title =
       lang === 'pl'
-        ? 'TEDxBramaTargowa — Przekraczając próg | 12 czerwca 2026 · Elbląg'
-        : 'TEDxBramaTargowa — Crossing the Threshold | June 12, 2026 · Elbląg'
+        ? 'TEDxBramaTargowa — Przekraczając próg | 12 czerwca 2027 · Elbląg'
+        : 'TEDxBramaTargowa — Crossing the Threshold | June 12, 2027 · Elbląg'
   }, [lang])
 
   return (

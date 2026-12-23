@@ -33,7 +33,7 @@ export default function FooterSection() {
 
         <div className="foot__copy">
           <span>{footer.license} (<a href="https://www.ted.com" target="_blank" rel="noopener noreferrer">TED.com</a>)</span>
-          <span>© 2026 {brand.name} · {footer.copyrightSuffix}</span>
+          <span>© 2027 {brand.name} · {footer.copyrightSuffix}</span>
         </div>
       </div>
     </footer>

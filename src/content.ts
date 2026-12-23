@@ -10,8 +10,8 @@ import type { Lang } from './lib/i18n'
 // Gdy pole jest puste, przycisk otwiera okno wyboru biletu i zapisu na pierwszeństwo zakupu.
 export const TICKET_URL = ''
 
-// Data rozpoczęcia wydarzenia: 12 czerwca 2026, godz. 09:00 czasu polskiego (CEST, UTC+2)
-export const EVENT_DATE_ISO = '2026-06-12T09:00:00+02:00'
+// Data rozpoczęcia wydarzenia: 12 czerwca 2027, godz. 09:00 czasu polskiego (CEST, UTC+2)
+export const EVENT_DATE_ISO = '2027-06-12T09:00:00+02:00'
 
 export type Tone = 'night' | 'dusk' | 'desert' | 'snow' | 'sea' | 'people' | 'red' | 'city'
 
@@ -242,8 +242,8 @@ export const CONTENT: Record<Lang, SiteContent> = {
       email: 'kontakt@tedxbramatargowa.pl',
       buyTicket: 'Kup bilet',
       cta: 'Zapisz się',
-      date: '12.06.2026',
-      dateFull: '12 czerwca 2026',
+      date: '12.06.2027',
+      dateFull: '12 czerwca 2027',
       venue: 'Biblioteka w Elblągu · Watch Party w Ratuszu',
       licenseShort: 'niezależnie organizowane wydarzenie TED',
     },
@@ -262,7 +262,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       ],
     },
     hero: {
-      dateBadge: '12 czerwca 2026 · Elbląg',
+      dateBadge: '12 czerwca 2027 · Elbląg',
       venueBadges: ['Biblioteka w Elblągu', 'Watch Party w Ratuszu'],
       titleTop: 'Przekraczając',
       titleBottom: 'próg',
@@ -274,22 +274,22 @@ export const CONTENT: Record<Lang, SiteContent> = {
     },
     countdown: {
       label: 'Odliczanie do wydarzenia',
-      dateText: '12 czerwca 2026 · Elbląg',
+      dateText: '12 czerwca 2027 · Elbląg',
       units: {
         days: 'Dni',
         hours: 'Godz.',
         minutes: 'Min.',
         seconds: 'Sek.',
       },
-      liveToday: 'To już dziś! Widzimy się w Elblągu · 12 czerwca 2026',
-      eventPassed: 'Data wydarzenia · 12 czerwca 2026 · Elbląg',
+      liveToday: 'To już dziś! Widzimy się w Elblągu · 12 czerwca 2027',
+      eventPassed: 'Data wydarzenia · 12 czerwca 2027 · Elbląg',
     },
     tickets: {
-      eyebrow: 'Bilety i wejściówki · 12 czerwca 2026',
+      eyebrow: 'Bilety i wejściówki · 12 czerwca 2027',
       title: 'Wybierz swoją',
       titleEm: 'przestrzeń',
       subtitle: 'Pula biletów na pierwszą edycję TEDxBramaTargowa otworzy się już wkrótce. Wybierz interesujący Cię wariant i odbierz powiadomienie z pierwszeństwem zakupu w momencie startu sprzedaży.',
-      dateInfo: 'Piątek, 12 czerwca 2026 · Stare Miasto, Elbląg',
+      dateInfo: 'Sobota, 12 czerwca 2027 · Stare Miasto, Elbląg',
       closeLabel: 'Zamknij',
       note: 'Zgodnie z zasadami licencji TEDx liczba miejsc na scenie głównej jest ściśle ograniczona.',
       tiers: [
@@ -330,12 +330,12 @@ export const CONTENT: Record<Lang, SiteContent> = {
       lead: 'TEDxBramaTargowa to pierwsze w historii Elbląga niezależne wydarzenie organizowane na oficjalnej licencji TED — przestrzeń dla idei wartych rozpowszechniania.',
       paragraphs: [
         'Nazwa wydarzenia nawiązuje do XIV-wiecznej Bramy Targowej — najbardziej rozpoznawalnego symbolu Elbląga, przez który od stuleci do miasta napływali ludzie, opowieści i nowe spojrzenia na świat.',
-        '12 czerwca 2026 roku pod hasłem „Przekraczając próg” spotkamy się w dwóch miejscach na Starym Mieście: na scenie głównej w Bibliotece w Elblągu oraz podczas otwartego Watch Party w Ratuszu. Lista prelegentów i szczegółowy harmonogram są obecnie w przygotowaniu.',
+        '12 czerwca 2027 roku pod hasłem „Przekraczając próg” spotkamy się w dwóch miejscach na Starym Mieście: na scenie głównej w Bibliotece w Elblągu oraz podczas otwartego Watch Party w Ratuszu. Lista prelegentów i szczegółowy harmonogram są obecnie w przygotowaniu.',
       ],
       sculptureAria: 'Interaktywna kula 3D sieci TEDx z punktem Elbląga — przeciągnij, aby obrócić',
       sculptureHint: '⟳ Przeciągnij myszką, aby obrócić 3D',
       metrics: [
-        { value: '12.06', label: 'Data wydarzenia — 12 czerwca 2026 w Elblągu' },
+        { value: '12.06', label: 'Data wydarzenia — 12 czerwca 2027 w Elblągu' },
         { value: '2', label: 'Miejsca: Biblioteka w Elblągu i Watch Party w Ratuszu' },
         { value: '18 min', label: 'Maksymalny czas jednego wystąpienia TEDx' },
       ],
@@ -361,15 +361,15 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           tag: 'Elbląg · Dwie przestrzenie',
           title: 'TEDxBramaTargowa',
-          body: 'Wydarzenie pod hasłem „Przekraczając próg” połączy 12 czerwca 2026 w Elblągu główną salę konferencyjną w Bibliotece w Elblągu oraz strefę Watch Party w Ratuszu, dzięki której transmisję na żywo obejrzy wspólnie więcej mieszkańców.',
+          body: 'Wydarzenie pod hasłem „Przekraczając próg” połączy 12 czerwca 2027 w Elblągu główną salę konferencyjną w Bibliotece w Elblągu oraz strefę Watch Party w Ratuszu, dzięki której transmisję na żywo obejrzy wspólnie więcej mieszkańców.',
         },
       ],
     },
     venues: {
-      eyebrow: 'Potwierdzone lokalizacje · 12 czerwca 2026',
+      eyebrow: 'Potwierdzone lokalizacje · 12 czerwca 2027',
       title: 'Dwie przestrzenie',
       titleEm: 'jednego wydarzenia',
-      sub: 'Wiemy już, gdzie i kiedy się spotkamy. 12 czerwca 2026 TEDxBramaTargowa · Przekraczając próg zagości w sercu elbląskiego Starego Miasta — równolegle na scenie głównej oraz w strefie Watch Party.',
+      sub: 'Wiemy już, gdzie i kiedy się spotkamy. 12 czerwca 2027 TEDxBramaTargowa · Przekraczając próg zagości w sercu elbląskiego Starego Miasta — równolegle na scenie głównej oraz w strefie Watch Party.',
       list: [
         {
           id: 'biblioteka',
@@ -419,7 +419,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       eyebrow: 'Sylwetki mówców · W przygotowaniu',
       title: 'Prelegenci',
       titleEm: 'już wkrótce',
-      sub: 'Lista prelegentów nie została jeszcze ogłoszona. Poniżej zostawiamy wolne miejsca na sylwetki osób, które 12 czerwca 2026 wystąpią w Bibliotece w Elblągu pod hasłem „Przekraczając próg”.',
+      sub: 'Lista prelegentów nie została jeszcze ogłoszona. Poniżej zostawiamy wolne miejsca na sylwetki osób, które 12 czerwca 2027 wystąpią w Bibliotece w Elblągu pod hasłem „Przekraczając próg”.',
       slotLabel: 'Slot',
       slots: [
         { n: '01', tone: 'red', phLabel: 'Miejsce na zdjęcie', badge: 'Ogłoszenie wkrótce', name: 'Miejsce na prelegenta', topic: 'Temat wystąpienia · Przekraczając próg — w przygotowaniu' },
@@ -431,10 +431,10 @@ export const CONTENT: Record<Lang, SiteContent> = {
       noteCta: 'Zaproponuj prelegenta w formularzu →',
     },
     program: {
-      eyebrow: 'Plan dnia · 12 czerwca 2026',
+      eyebrow: 'Plan dnia · 12 czerwca 2027',
       title: 'Program',
       titleEm: 'w przygotowaniu',
-      sub: 'Nie mamy jeszcze ogłoszonego szczegółowego harmonogramu godzinowego na 12 czerwca 2026. Poniższa struktura to przygotowane miejsce na poszczególne bloki konferencji w Bibliotece w Elblągu oraz transmisji na Watch Party w Ratuszu.',
+      sub: 'Nie mamy jeszcze ogłoszonego szczegółowego harmonogramu godzinowego na 12 czerwca 2027. Poniższa struktura to przygotowane miejsce na poszczególne bloki konferencji w Bibliotece w Elblągu oraz transmisji na Watch Party w Ratuszu.',
       slots: [
         { n: '01', time: '--:--', title: 'Otwarcie wydarzenia — szczegóły wkrótce', place: 'Biblioteka w Elblągu & Watch Party w Ratuszu', text: 'Miejsce na godziny rejestracji uczestników w Bibliotece w Elblągu oraz otwarcia strefy Watch Party w Ratuszu.' },
         { n: '02', time: '--:--', title: 'Część I — miejsce na blok wystąpień', place: 'Scena główna + transmisja', text: 'Slot przygotowany na pierwszą część prelekcji pod hasłem „Przekraczając próg”. Nazwiska i tytuły uzupełnimy po ogłoszeniu mówców.' },
@@ -458,7 +458,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         partner: 'Partnerstwo',
         prelegent: 'Propozycja prelegenta',
       },
-      regTag: 'Lista biletowa · 12 czerwca 2026',
+      regTag: 'Lista biletowa · 12 czerwca 2027',
       regTitle: 'Powiadom mnie o starcie sprzedaży biletów',
       regDesc: 'Wybierz przestrzeń lub formę udziału. Wyślemy Ci wiadomość w pierwszej kolejności, gdy tylko ruszy sprzedaż biletów i ogłosimy prelegentów.',
       nameLabel: 'Imię i nazwisko *',
@@ -520,7 +520,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         { label: 'TED.com', href: 'https://www.ted.com' },
       ],
       license: 'To niezależne wydarzenie TEDx jest organizowane na licencji udzielonej przez TED.',
-      copyrightSuffix: 'Elbląg · 12 czerwca 2026 · Przekraczając próg',
+      copyrightSuffix: 'Elbląg · 12 czerwca 2027 · Przekraczając próg',
     },
   },
 
@@ -532,8 +532,8 @@ export const CONTENT: Record<Lang, SiteContent> = {
       email: 'kontakt@tedxbramatargowa.pl',
       buyTicket: 'Buy Ticket',
       cta: 'Get Updates',
-      date: '12.06.2026',
-      dateFull: 'June 12, 2026',
+      date: '12.06.2027',
+      dateFull: 'June 12, 2027',
       venue: 'Elbląg Library · City Hall Watch Party',
       licenseShort: 'independently organized TED event',
     },
@@ -552,7 +552,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       ],
     },
     hero: {
-      dateBadge: 'June 12, 2026 · Elbląg, Poland',
+      dateBadge: 'June 12, 2027 · Elbląg, Poland',
       venueBadges: ['Elbląg Library', 'City Hall Watch Party'],
       titleTop: 'Crossing',
       titleBottom: 'the threshold',
@@ -564,22 +564,22 @@ export const CONTENT: Record<Lang, SiteContent> = {
     },
     countdown: {
       label: 'Countdown to the event',
-      dateText: 'June 12, 2026 · Elbląg',
+      dateText: 'June 12, 2027 · Elbląg',
       units: {
         days: 'Days',
         hours: 'Hrs',
         minutes: 'Min',
         seconds: 'Sec',
       },
-      liveToday: 'Happening today! See you in Elbląg · June 12, 2026',
-      eventPassed: 'Event date · June 12, 2026 · Elbląg',
+      liveToday: 'Happening today! See you in Elbląg · June 12, 2027',
+      eventPassed: 'Event date · June 12, 2027 · Elbląg',
     },
     tickets: {
-      eyebrow: 'Tickets & Passes · June 12, 2026',
+      eyebrow: 'Tickets & Passes · June 12, 2027',
       title: 'Choose your',
       titleEm: 'experience',
       subtitle: 'Ticket sales for the inaugural edition of TEDxBramaTargowa will open soon. Select your preferred pass below to receive priority notification as soon as tickets go live.',
-      dateInfo: 'Friday, June 12, 2026 · Old Town, Elbląg',
+      dateInfo: 'Saturday, June 12, 2027 · Old Town, Elbląg',
       closeLabel: 'Close',
       note: 'In accordance with TEDx licensing guidelines, seating at the main conference stage is strictly limited.',
       tiers: [
@@ -620,12 +620,12 @@ export const CONTENT: Record<Lang, SiteContent> = {
       lead: 'TEDxBramaTargowa is the first-ever independently organized event in Elbląg held under an official TED license — a stage for ideas worth spreading.',
       paragraphs: [
         'Our name honors the 14th-century Market Gate (Brama Targowa) — Elbląg’s most iconic landmark, through which travelers, stories, and fresh perspectives have entered the city for centuries.',
-        'On June 12, 2026, under the theme “Crossing the Threshold”, we will gather across two Old Town venues: the main stage at the Elbląg Library and an open community Watch Party at City Hall. Our speaker lineup and detailed hourly schedule are currently in preparation.',
+        'On June 12, 2027, under the theme “Crossing the Threshold”, we will gather across two Old Town venues: the main stage at the Elbląg Library and an open community Watch Party at City Hall. Our speaker lineup and detailed hourly schedule are currently in preparation.',
       ],
       sculptureAria: 'Interactive 3D TEDx network globe highlighting Elbląg — drag to rotate',
       sculptureHint: '⟳ Drag with your mouse to rotate in 3D',
       metrics: [
-        { value: 'Jun 12', label: 'Event date — June 12, 2026 in Elbląg' },
+        { value: 'Jun 12', label: 'Event date — June 12, 2027 in Elbląg' },
         { value: '2', label: 'Venues: Elbląg Library & City Hall Watch Party' },
         { value: '18 min', label: 'Maximum length of a single TEDx talk' },
       ],
@@ -651,15 +651,15 @@ export const CONTENT: Record<Lang, SiteContent> = {
         {
           tag: 'Elbląg · Two Spaces',
           title: 'TEDxBramaTargowa',
-          body: 'On June 12, 2026, “Crossing the Threshold” will connect the main conference hall at the Elbląg Library with a live Watch Party zone at City Hall, opening the experience to a wider local audience.',
+          body: 'On June 12, 2027, “Crossing the Threshold” will connect the main conference hall at the Elbląg Library with a live Watch Party zone at City Hall, opening the experience to a wider local audience.',
         },
       ],
     },
     venues: {
-      eyebrow: 'Confirmed Venues · June 12, 2026',
+      eyebrow: 'Confirmed Venues · June 12, 2027',
       title: 'Two spaces,',
       titleEm: 'one shared event',
-      sub: 'We know where and when we meet. On June 12, 2026, TEDxBramaTargowa · Crossing the Threshold takes over the heart of Elbląg’s Old Town — simultaneously on the main stage and at the Watch Party.',
+      sub: 'We know where and when we meet. On June 12, 2027, TEDxBramaTargowa · Crossing the Threshold takes over the heart of Elbląg’s Old Town — simultaneously on the main stage and at the Watch Party.',
       list: [
         {
           id: 'biblioteka',
@@ -709,7 +709,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       eyebrow: 'Speaker Lineup · In Preparation',
       title: 'Speakers',
       titleEm: 'coming soon',
-      sub: 'Our speaker lineup has not been announced yet. Below are the reserved slots for the voices taking the Elbląg Library stage on June 12, 2026 under the theme “Crossing the Threshold”.',
+      sub: 'Our speaker lineup has not been announced yet. Below are the reserved slots for the voices taking the Elbląg Library stage on June 12, 2027 under the theme “Crossing the Threshold”.',
       slotLabel: 'Slot',
       slots: [
         { n: '01', tone: 'red', phLabel: 'Speaker photo slot', badge: 'To be announced', name: 'Speaker slot', topic: 'Talk topic · Crossing the Threshold — in preparation' },
@@ -721,10 +721,10 @@ export const CONTENT: Record<Lang, SiteContent> = {
       noteCta: 'Nominate a speaker in the form →',
     },
     program: {
-      eyebrow: 'Day Outline · June 12, 2026',
+      eyebrow: 'Day Outline · June 12, 2027',
       title: 'Schedule',
       titleEm: 'in preparation',
-      sub: 'Exact session times for June 12, 2026 will be published closer to the event. Below is the planned outline of conference sessions at the Elbląg Library and live broadcast at City Hall.',
+      sub: 'Exact session times for June 12, 2027 will be published closer to the event. Below is the planned outline of conference sessions at the Elbląg Library and live broadcast at City Hall.',
       slots: [
         { n: '01', time: '--:--', title: 'Doors Open & Check-in — details soon', place: 'Elbląg Library & City Hall Watch Party', text: 'Reserved for attendee check-in hours at the Elbląg Library and opening of the City Hall Watch Party zone.' },
         { n: '02', time: '--:--', title: 'Session I — speaker block placeholder', place: 'Main Stage + Live Stream', text: 'Prepared for the opening block of “Crossing the Threshold” talks. Speaker names and talk titles will appear once announced.' },
@@ -748,7 +748,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         partner: 'Partnership',
         prelegent: 'Speaker nomination',
       },
-      regTag: 'Ticket Alert List · June 12, 2026',
+      regTag: 'Ticket Alert List · June 12, 2027',
       regTitle: 'Notify me when tickets go on sale',
       regDesc: 'Select which ticket tier or collaboration option interests you. We will notify you first as soon as tickets launch and speakers are revealed.',
       nameLabel: 'Full name *',
@@ -810,7 +810,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         { label: 'TED.com', href: 'https://www.ted.com' },
       ],
       license: 'This independent TEDx event is operated under license from TED.',
-      copyrightSuffix: 'Elbląg · June 12, 2026 · Crossing the Threshold',
+      copyrightSuffix: 'Elbląg · June 12, 2027 · Crossing the Threshold',
     },
   },
 }
