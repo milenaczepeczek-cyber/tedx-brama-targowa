@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+import { CONTENT } from '../content'
+import { useLang } from '../lib/i18n'
 import { onFrame } from '../lib/ticker'
 
 // Interactive 3D orbital TEDx globe + sculptural 3D "X" rendered on HTML5 Canvas.
@@ -6,6 +8,8 @@ import { onFrame } from '../lib/ticker'
 export default function Sculpture3DX() {
   const cvRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
+  const { lang } = useLang()
+  const idea = CONTENT[lang].idea
 
   useEffect(() => {
     const canvas = cvRef.current!
@@ -232,9 +236,9 @@ export default function Sculpture3DX() {
   }, [])
 
   return (
-    <div className="orb3d" ref={wrapRef} aria-label="Interaktywna kula 3D sieci TEDx z punktem Elbląga — przeciągnij, aby obrócić">
+    <div className="orb3d" ref={wrapRef} aria-label={idea.sculptureAria}>
       <canvas ref={cvRef} />
-      <span className="orb3d__hint">⟳ Przeciągnij myszką, aby obrócić 3D</span>
+      <span className="orb3d__hint">{idea.sculptureHint}</span>
     </div>
   )
 }

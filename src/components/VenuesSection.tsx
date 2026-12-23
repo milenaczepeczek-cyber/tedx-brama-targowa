@@ -1,8 +1,26 @@
-import { venues } from '../content'
-import { scrollTo } from '../lib/lenis'
+import { CONTENT, TICKET_URL } from '../content'
+import { useLang } from '../lib/i18n'
 import TiltCard from './TiltCard'
+import { TicketIcon } from './TicketModal'
 
-export default function VenuesSection() {
+export default function VenuesSection({
+  onBuyTicket,
+  onSelectSpace,
+}: {
+  onBuyTicket: () => void
+  onSelectSpace: (spaceKey: 'biblioteka' | 'watch-party') => void
+}) {
+  const { lang } = useLang()
+  const venues = CONTENT[lang].venues
+
+  const handleVenueAction = (spaceKey: 'biblioteka' | 'watch-party') => {
+    if (TICKET_URL.trim()) {
+      onBuyTicket()
+      return
+    }
+    onSelectSpace(spaceKey)
+  }
+
   return (
     <section className="sec" id="miejsca">
       <div className="wrap">
@@ -31,21 +49,21 @@ export default function VenuesSection() {
                     <li key={i}><span aria-hidden>✕</span> {h}</li>
                   ))}
                 </ul>
-                <a
-                  href="#zapisy"
+                <button
+                  type="button"
                   className="venue-card__cta"
-                  onClick={(e) => { e.preventDefault(); scrollTo('#zapisy') }}
+                  onClick={() => handleVenueAction(v.spaceKey)}
                 >
-                  Zostaw kontakt w sprawie udziału <span>→</span>
-                </a>
+                  <TicketIcon /> {v.ctaLabel} <span>→</span>
+                </button>
               </div>
             </TiltCard>
           ))}
         </div>
 
         <div className="gallery-head">
-          <h3>Elbląg — miasto gospodarz</h3>
-          <p>Historyczna Brama Targowa i Stare Miasto tworzą kontekst dla motywu „Przekraczając próg”.</p>
+          <h3>{venues.galleryTitle}</h3>
+          <p>{venues.gallerySub}</p>
         </div>
 
         <div className="gallery-grid">

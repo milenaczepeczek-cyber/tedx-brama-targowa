@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { CONTENT } from '../content'
 import { reducedMotion } from '../lib/hooks'
 import { CAPTURE } from '../lib/env'
+import { useLang } from '../lib/i18n'
 import { intro } from '../lib/intro'
 
 // Preloader over the hero's own LED X (drawn small and centred meanwhile):
@@ -9,6 +11,7 @@ import { intro } from '../lib/intro'
 export default function Loader({ onDone }: { onDone?: () => void }) {
   const [pct, setPct] = useState(0)
   const [phase, setPhase] = useState('run') // run → out → gone
+  const { lang } = useLang()
 
   useEffect(() => {
     const fast = reducedMotion()
@@ -46,7 +49,7 @@ export default function Loader({ onDone }: { onDone?: () => void }) {
 
   if (phase === 'gone') return null
   return (
-    <div className={`loader ${phase === 'out' ? 'is-out' : ''}`} role="progressbar" aria-label="Ładowanie strony TEDxBramaTargowa" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct * 100)}>
+    <div className={`loader ${phase === 'out' ? 'is-out' : ''}`} role="progressbar" aria-label={CONTENT[lang].loaderAria} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct * 100)}>
       <div className="loader__bottom">
         <span className="loader__pct">{Math.round(pct * 100)}%</span>
         <span className="loader__bar"><i style={{ transform: `scaleX(${pct})` }} /></span>

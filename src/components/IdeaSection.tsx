@@ -1,8 +1,12 @@
-import { idea } from '../content'
+import { CONTENT } from '../content'
+import { useLang } from '../lib/i18n'
 import Sculpture3DX from './Sculpture3DX'
 import TiltCard from './TiltCard'
 
 export default function IdeaSection() {
+  const { lang } = useLang()
+  const idea = CONTENT[lang].idea
+
   return (
     <section className="sec sec--idea" id="idea">
       <div className="wrap">

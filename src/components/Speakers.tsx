@@ -1,9 +1,13 @@
-import { speakers } from '../content'
+import { CONTENT } from '../content'
+import { useLang } from '../lib/i18n'
 import { scrollTo } from '../lib/lenis'
 import Ph from './Ph'
 import TiltCard from './TiltCard'
 
 export default function Speakers() {
+  const { lang } = useLang()
+  const speakers = CONTENT[lang].speakers
+
   return (
     <section className="sec sec--alt" id="speakers">
       <div className="wrap">
@@ -22,7 +26,7 @@ export default function Speakers() {
                 <span className="spk-card__badge">{s.badge}</span>
               </Ph>
               <div className="spk-card__meta">
-                <span className="spk-card__num">Slot {s.n}</span>
+                <span className="spk-card__num">{speakers.slotLabel} {s.n}</span>
                 <h3>{s.name}</h3>
                 <p>{s.topic}</p>
               </div>
@@ -31,9 +35,9 @@ export default function Speakers() {
         </div>
 
         <div className="spk-note">
-          <span>Znasz osobę z wyjątkową ideą, która powinna stanąć na scenie w Bibliotece w Elblągu?</span>
+          <span>{speakers.noteQuestion}</span>
           <a href="#zapisy" onClick={(e) => { e.preventDefault(); scrollTo('#zapisy') }}>
-            Zaproponuj prelegenta w formularzu →
+            {speakers.noteCta}
           </a>
         </div>
       </div>

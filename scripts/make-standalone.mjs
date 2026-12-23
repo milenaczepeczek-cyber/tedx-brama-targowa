@@ -6,6 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
 const distDir = path.join(rootDir, 'dist')
 const distHtmlPath = path.join(distDir, 'index.html')
+const rootHtmlPath = path.join(rootDir, 'index.html')
 
 const html = fs.readFileSync(distHtmlPath, 'utf8')
 const assetsDir = path.join(distDir, 'assets')
@@ -21,22 +22,25 @@ if (cssFile && jsFile) {
     .replace(/<script[^>]*src="[^"]+"[^>]*><\/script>/g, '')
     .replace(/<link[^>]*rel="stylesheet"[^>]*href="[^"]+"[^>]*>/g, '')
 
-  // 1. dist/index.html (for GitHub Pages & localhost:5630) — 100% identical inline structure to umbra.html
+  // 1. dist/index.html & root index.html — ready to open directly by double-clicking or via GitHub Pages
   const distInlined = baseCleaned
     .replace(/<\/head>/, () => `    <style>${css}</style>\n  </head>`)
     .replace(/<\/body>/, () => `    <script>${rawJs}</script>\n  </body>`)
   fs.writeFileSync(distHtmlPath, distInlined, 'utf8')
+  fs.writeFileSync(rootHtmlPath, distInlined, 'utf8')
 
-  // 2. ../umbra.html (for parent folder C:\Users\mczep\Desktop\strona\umbra.html)
-  const parentJs = rawJs
-    .replace(/"img\/([a-zA-Z0-9._-]+\.(?:jpg|jpeg|png|webp))"/g, '"umbra/public/img/$1"')
-    .replace(/'img\/([a-zA-Z0-9._-]+\.(?:jpg|jpeg|png|webp))'/g, "'umbra/public/img/$1'")
+  // Sync root assets/ folder cleanly with dist/assets/
+  const rootAssetsDir = path.join(rootDir, 'assets')
+  if (fs.existsSync(rootAssetsDir)) {
+    fs.rmSync(rootAssetsDir, { recursive: true, force: true })
+  }
+  fs.cpSync(assetsDir, rootAssetsDir, { recursive: true })
 
-  const parentStandalone = baseCleaned
-    .replace(/<\/head>/, () => `    <style>${css}</style>\n  </head>`)
-    .replace(/<\/body>/, () => `    <script>${parentJs}</script>\n  </body>`)
+  // Copy .nojekyll to dist/ if present
+  const nojekyllSrc = path.join(rootDir, '.nojekyll')
+  if (fs.existsSync(nojekyllSrc)) {
+    fs.copyFileSync(nojekyllSrc, path.join(distDir, '.nojekyll'))
+  }
 
-  const outStandalone = path.resolve(rootDir, '..', 'umbra.html')
-  fs.writeFileSync(outStandalone, parentStandalone, 'utf8')
-  console.log(`Generated identical single-file builds: ${distHtmlPath} & ${outStandalone}`)
+  console.log(`Generated ready-to-open standalone HTML: ${rootHtmlPath} & ${distHtmlPath}`)
 }

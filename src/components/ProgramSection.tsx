@@ -1,7 +1,11 @@
-import { program } from '../content'
+import { CONTENT } from '../content'
+import { useLang } from '../lib/i18n'
 import TiltCard from './TiltCard'
 
 export default function ProgramSection() {
+  const { lang } = useLang()
+  const program = CONTENT[lang].program
+
   return (
     <section className="sec" id="program">
       <div className="wrap">

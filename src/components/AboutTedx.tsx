@@ -1,7 +1,11 @@
-import { aboutTedx } from '../content'
+import { CONTENT } from '../content'
+import { useLang } from '../lib/i18n'
 import TiltCard from './TiltCard'
 
 export default function AboutTedx() {
+  const { lang } = useLang()
+  const aboutTedx = CONTENT[lang].aboutTedx
+
   return (
     <section className="sec sec--alt" id="tedx">
       <div className="wrap">

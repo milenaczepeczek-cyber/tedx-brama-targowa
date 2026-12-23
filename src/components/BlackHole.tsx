@@ -3,7 +3,7 @@ import { onFrame } from '../lib/ticker'
 import { introValue } from '../lib/intro'
 
 // Cosmic Hero Stage inspired by the TEDx "Przekraczając próg" key visual:
-//  - Diluted crimson / burgundy-rose starry sky ("rozwodniony czerwony")
+//  - Deep black starry sky with neutral white/blue stars
 //  - Truly moving 3D stars flying continuously through 3D depth + orbital drift
 //  - Subtle architectural neon-X light beams & glowing crimson horizon aura
 //  - Multi-layer 3D extruded vector LED "TEDx / Brama Targowa" sign
@@ -135,67 +135,19 @@ export default function BlackHole({ diveRef }: { diveRef?: RefObject<number> }) 
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      // 1. Diluted crimson / wine-rose starry sky base gradient ("rozwodniony czerwony")
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, H)
-      skyGrad.addColorStop(0, '#1a060a')
-      skyGrad.addColorStop(0.42, '#2d0b13')
-      skyGrad.addColorStop(0.78, '#47121e')
-      skyGrad.addColorStop(1, '#24090f')
-      ctx.fillStyle = skyGrad
+      // 1. Solid black sky. No red or coloured atmosphere.
+      ctx.fillStyle = '#000000'
       ctx.fillRect(0, 0, W, H)
 
       // 2. Soft breathing rose-crimson horizon & centre wash (like the poster's red moon haze)
-      const cx = W * 0.5 + shiftX * 0.7
-      const cy = H * (0.5 + liftY / 100) + shiftY * 0.7
-      const auraR = Math.max(W, H) * 0.62
-      const breathe = 0.94 + 0.06 * Math.sin(t * 0.7)
-      const aura = ctx.createRadialGradient(cx, cy + H * 0.06, 10, cx, cy + H * 0.06, auraR * breathe)
-      aura.addColorStop(0, 'rgba(228, 68, 82, 0.34)')
-      aura.addColorStop(0.32, 'rgba(175, 36, 52, 0.22)')
-      aura.addColorStop(0.65, 'rgba(92, 18, 30, 0.12)')
-      aura.addColorStop(1, 'rgba(26, 6, 10, 0)')
-      ctx.fillStyle = aura
-      ctx.fillRect(0, 0, W, H)
-
-      // Second drifting blush cloud for organic cosmic depth
-      const cloudX = W * (0.5 + 0.16 * Math.sin(t * 0.22))
-      const cloudY = H * (0.36 + 0.08 * Math.cos(t * 0.18))
-      const cloud = ctx.createRadialGradient(cloudX, cloudY, 5, cloudX, cloudY, Math.min(W, H) * 0.5)
-      cloud.addColorStop(0, 'rgba(255, 110, 122, 0.14)')
-      cloud.addColorStop(0.5, 'rgba(190, 42, 58, 0.07)')
-      cloud.addColorStop(1, 'rgba(26, 6, 10, 0)')
-      ctx.fillStyle = cloud
-      ctx.fillRect(0, 0, W, H)
-
-      // 3. Subtle poster-inspired diagonal neon-X light beams in the background sky
-      ctx.save()
-      ctx.globalCompositeOperation = 'lighter'
-      const beamAlpha = 0.08 + 0.025 * Math.sin(t * 0.9)
-      const drawBeam = (x1: number, y1: number, x2: number, y2: number, w: number, al: number) => {
-        ctx.strokeStyle = `rgba(255, 92, 106, ${al.toFixed(3)})`
-        ctx.lineWidth = w
-        ctx.beginPath()
-        ctx.moveTo(x1, y1)
-        ctx.lineTo(x2, y2)
-        ctx.stroke()
-      }
-      const bx = cx, by = cy + H * 0.04
-      const span = Math.max(W, H) * 0.9
-      for (const offset of [-16, 16]) {
-        drawBeam(bx - span + offset, by - span * 0.78, bx + span + offset, by + span * 0.78, 6, beamAlpha * 0.35)
-        drawBeam(bx - span + offset, by - span * 0.78, bx + span + offset, by + span * 0.78, 1.3, beamAlpha)
-        drawBeam(bx + span + offset, by - span * 0.78, bx - span + offset, by + span * 0.78, 6, beamAlpha * 0.35)
-        drawBeam(bx + span + offset, by - span * 0.78, bx - span + offset, by + span * 0.78, 1.3, beamAlpha)
-      }
-      ctx.restore()
 
       // Cursor warm lens glow
       if (m.inside) {
         const mx = (m.x * 0.5 + 0.5) * W
         const my = (m.y * 0.5 + 0.5) * H
         const cg = ctx.createRadialGradient(mx, my, 2, mx, my, 250)
-        cg.addColorStop(0, 'rgba(255, 130, 140, 0.16)')
-        cg.addColorStop(1, 'rgba(255, 130, 140, 0)')
+        cg.addColorStop(0, 'rgba(120, 150, 190, 0.055)')
+        cg.addColorStop(1, 'rgba(120, 150, 190, 0)')
         ctx.fillStyle = cg
         ctx.fillRect(0, 0, W, H)
       }
@@ -247,9 +199,9 @@ export default function BlackHole({ diveRef }: { diveRef?: RefObject<number> }) 
           ctx.stroke()
         }
 
-        if (s.tint === 0) ctx.fillStyle = `rgba(255, 242, 240, ${alpha.toFixed(3)})`
-        else if (s.tint === 1) ctx.fillStyle = `rgba(255, 176, 184, ${alpha.toFixed(3)})`
-        else ctx.fillStyle = `rgba(255, 108, 118, ${alpha.toFixed(3)})`
+        if (s.tint === 0) ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`
+        else if (s.tint === 1) ctx.fillStyle = `rgba(190, 210, 238, ${alpha.toFixed(3)})`
+        else ctx.fillStyle = `rgba(180, 190, 210, ${alpha.toFixed(3)})`
 
         ctx.beginPath()
         ctx.arc(sx, sy, radius, 0, Math.PI * 2)
@@ -272,9 +224,9 @@ export default function BlackHole({ diveRef }: { diveRef?: RefObject<number> }) 
 
         const pulse = 0.5 + 0.5 * Math.sin(t * 1.4 + q.ph)
         const mg = ctx.createRadialGradient(qx, qy, 0, qx, qy, q.r)
-        mg.addColorStop(0, `rgba(255, 195, 200, ${(0.22 + pulse * 0.18).toFixed(3)})`)
-        mg.addColorStop(0.45, `rgba(235, 74, 90, ${(0.09 + pulse * 0.08).toFixed(3)})`)
-        mg.addColorStop(1, 'rgba(235, 74, 90, 0)')
+        mg.addColorStop(0, `rgba(210, 220, 235, ${(0.12 + pulse * 0.10).toFixed(3)})`)
+        mg.addColorStop(0.45, `rgba(120, 145, 175, ${(0.05 + pulse * 0.05).toFixed(3)})`)
+        mg.addColorStop(1, 'rgba(120, 145, 175, 0)')
         ctx.fillStyle = mg
         ctx.beginPath()
         ctx.arc(qx, qy, q.r, 0, Math.PI * 2)

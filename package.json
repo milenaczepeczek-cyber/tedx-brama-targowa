@@ -7,6 +7,7 @@
     "dev": "vite --port 5631",
     "server": "node server/index.mjs",
     "start": "npm run build && node server/index.mjs",
+    "prebuild": "node -e \"const fs=require('fs');if(fs.existsSync('index.dev.html'))fs.copyFileSync('index.dev.html','index.html')\"",
     "build": "tsc --noEmit && vite build && node scripts/make-standalone.mjs",
     "lint": "oxlint --ignore-pattern dist --ignore-pattern assets",
     "preview": "node server/index.mjs"
